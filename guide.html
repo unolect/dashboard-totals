@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User guide: Dashboard Totals for Jira</title>
+  <meta name="description" content="How to add up story points, time and number fields on a Jira dashboard with Dashboard Totals.">
+  <link rel="icon" href="dashboard-totals.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="name" href="index.html">Unolect</a>
+  <nav aria-label="Main"><a href="guide.html" aria-current="page">User guide</a> <a href="privacy.html">Privacy policy</a> <a href="https://unolect.atlassian.net/servicedesk/customer/portal/1">Support</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start">Add a gadget or widget</a></li><li><a href="#choose">Which one to use</a></li><li><a href="#settings">Settings</a></li><li><a href="#totals">How totals are worked out</a></li><li><a href="#filters">Dashboard filters</a></li><li><a href="#use">Use the results</a></li><li><a href="#fix">Fix a problem</a></li><li><a href="#help">Get help</a></li></ul></nav>
+<article>
+<h1>Dashboard Totals user guide</h1>
+<p class="lead">Dashboard Totals adds four gadgets to Jira dashboards. On Jira’s new dashboards they are called widgets. Each one reads your work items and adds up a number: story points, time, budget or any other number field.</p>
+
+<section id="start"><h2>Add a gadget or widget</h2>
+<p>A Jira admin installs the app first. After that, anyone who can edit a dashboard can add them. The app works on new and classic dashboards.</p>
+<h3>On a new dashboard</h3>
+<ol>
+  <li>Open your dashboard in Jira and select <b>Edit</b>.</li>
+  <li>Select <b>Add widget</b> and search for the one you want, such as <b>Grouped Totals</b>.</li>
+  <li>Select it to see an example, then select <b>Edit widget</b>.</li>
+  <li>Choose which work items to use, and what to add up. The preview changes as you go.</li>
+  <li>Select <b>Add</b>, then <b>Done</b>.</li>
+</ol>
+<h3>On a classic dashboard</h3>
+<ol>
+  <li>Open your dashboard in Jira and select <b>Edit</b>.</li>
+  <li>Select <b>Add gadget</b> and search for <b>Totals</b>.</li>
+  <li>Select <b>Add</b> next to the gadget you want.</li>
+  <li>Choose which work items to use, and what to add up. A preview appears below the form.</li>
+  <li>Select <b>Save</b>, then <b>Done</b>.</li>
+</ol>
+<figure><img src="settings.png" width="520" height="500" alt="Settings form for Grouped Totals with a saved filter chosen, two calculations, and a group by menu" loading="lazy"><figcaption>The settings for Grouped Totals. All pictures in this guide use made-up data.</figcaption></figure>
+<p class="note">Atlassian removes gadgets from classic dashboards on 17 May 2027. Settings don’t move by themselves, so add the widgets to your new dashboard before then.</p>
+</section>
+
+<section id="choose"><h2>Which one to use</h2>
+<h3>Big Number</h3>
+<p>One figure to read at a glance. It can show a total, an average, or a percentage of a larger set, with an optional target.</p>
+<figure><img src="big-number.png" width="420" height="219" alt="Big Number showing 48.6 percent of story points done, off a target of at least 70 percent" loading="lazy"></figure>
+<h3>Grouped Totals</h3>
+<p>One row for each person, sprint, status, component, month or other group. Shows up to three calculations side by side, with a total at the bottom.</p>
+<figure><img src="grouped-totals.png" width="600" height="381" alt="Grouped Totals listing story points, remaining estimate and number of work items for each assignee, with a total row" loading="lazy"></figure>
+<h3>Rows and Columns</h3>
+<p>A two-way table, such as assignee by status. Every row and every column has a total, and a stronger color means a larger number.</p>
+<figure><img src="rows-and-columns.png" width="600" height="355" alt="Rows and Columns showing story points by assignee and status, with totals on both sides" loading="lazy"></figure>
+<h3>List with Totals</h3>
+<p>The work items themselves, with up to three number columns and a total row. Select a column heading to sort. In a narrow column, Status and Assignee are hidden to make room for the numbers.</p>
+<figure><img src="list-with-totals.png" width="820" height="523" alt="List with Totals showing work items with original estimate, time spent and story points, and a total row" loading="lazy"></figure>
+</section>
+
+<section id="settings"><h2>Settings</h2>
+<div class="scroll"><table class="ledger">
+<thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row">Saved filter or JQL query</th><td>Decides which work items are counted. If you use a saved filter, everyone who views the dashboard needs access to that filter.</td></tr>
+<tr><th scope="row">Calculation</th><td>Sum, average, lowest, highest, or number of work items.</td></tr>
+<tr><th scope="row">Number field</th><td>Story points, original estimate, remaining estimate, time spent, or any custom number field.</td></tr>
+<tr><th scope="row">Currency symbol</th><td>Optional. Appears in front of the number, for fields such as a budget.</td></tr>
+<tr><th scope="row">Group by, rows, columns</th><td>The field that splits the total into groups. Dates are grouped by month.</td></tr>
+<tr><th scope="row">Order</th><td>Largest first, or by name or date.</td></tr>
+<tr><th scope="row">Show as a percentage</th><td>Big Number only. Enter a second JQL query for the whole amount. The gadget divides the first total by the second.</td></tr>
+<tr><th scope="row">Set a target</th><td>Big Number only. Choose “at least” or “at most”. “Close enough” is how far from the target, in percent, still shows as close to target.</td></tr>
+</tbody></table></div>
+<h3>Example queries</h3>
+<ul>
+  <li>Open work in one space: <code>project = ABC AND statusCategory != Done</code></li>
+  <li>Work in the current sprint: <code>sprint in openSprints()</code></li>
+  <li>Finished in the last 30 days: <code>resolved &gt;= -30d</code></li>
+</ul>
+</section>
+
+<section id="totals"><h2>How totals are worked out</h2>
+<ul>
+  <li><b>Empty fields are skipped.</b> They don’t count as zero in an average.</li>
+  <li><b>Time is shown in hours.</b> Two days of work at eight hours a day shows as 16h.</li>
+  <li><b>“Story points (all spaces)”</b> appears when your Jira has two story point fields. It adds both together, and counts a work item once if it has both.</li>
+  <li><b>Several sprints:</b> a work item is counted in the last sprint listed on it.</li>
+  <li><b>Many groups:</b> tables show the largest 49 rows and 11 columns, then put the rest in “Other”. The CSV file has every group.</li>
+  <li><b>Up to 5,000 work items</b> are read. If there are more, the gadget says the total is partial.</li>
+</ul>
+<h3>When the rows add up to more than the total</h3>
+<p>A work item can have two components, labels or versions. It then appears in both rows, but <mark>the total counts it once</mark>. Here, one 5-point item belongs to both Checkout and Search:</p>
+<table class="ledger" style="max-width:420px">
+<thead><tr><th scope="col">Component</th><th scope="col" class="n">Story points</th></tr></thead>
+<tbody><tr><th scope="row">Checkout</th><td class="n">13</td></tr><tr><th scope="row">Search</th><td class="n">8</td></tr></tbody>
+<tfoot><tr><th scope="row">Total</th><td class="n">16</td></tr></tfoot></table>
+<p>The rows add up to 21, and the shared 5 points are taken off once. The gadget shows a note whenever this happens.</p>
+</section>
+
+<section id="filters"><h2>Dashboard filters</h2>
+<p>New Jira dashboards can have filters at the top. The widgets follow these filters: space, status, work type, priority and assignee. The filter is added to the widget’s own query, so the totals and the lists you open both change.</p>
+<p>If a widget can’t use one of the filters, it says so, and shows the total without that filter. To filter by something else, put it in the widget’s own query.</p>
+</section>
+
+<section id="use"><h2>Use the results</h2>
+<ul>
+  <li><b>See the work behind a number:</b> select it. Jira opens a list of those work items in a new tab. Groups with more than 250 work items can’t be opened this way.</li>
+  <li><b>Export:</b> select <b>Export CSV</b> to download a table. Big Number has no export.</li>
+  <li><b>Refresh:</b> select <b>Refresh</b>, or wait. Gadgets update about every 15 minutes while the dashboard is open.</li>
+  <li><b>Who sees what:</b> each person sees totals only from work items they can open in Jira. Two people can see different totals on the same dashboard.</li>
+</ul>
+</section>
+
+<section id="fix"><h2>Fix a problem</h2>
+<dl class="fixes">
+<dt>“A value does not exist for the field ‘filter’”</dt><dd>You don’t have access to the saved filter, or it was deleted. Ask its owner to share it, or choose another filter.</dd>
+<dt>“Partial total”</dt><dd>More than 5,000 work items match. Narrow the filter, for example by space or date.</dd>
+<dt>“Edit this widget to finish setting it up”</dt><dd>Something is missing, or a field it used was removed from Jira. Edit it and follow the message.</dd>
+<dt>“These dashboard filters do not apply here”</dt><dd>The widget can’t use that filter. See <a href="#filters">Dashboard filters</a>.</dd>
+<dt>“Jira is busy”</dt><dd>Jira is limiting requests. Wait a minute, then select Refresh.</dd>
+<dt>“No active license”</dt><dd>Ask a Jira admin to renew the app. Your settings are kept.</dd>
+<dt>My field isn’t in the list</dt><dd>Only number fields can be added up. A text field that contains digits won’t appear.</dd>
+<dt>The total looks too low</dt><dd>Check that you can open all the work items, and that the field is filled in on each one. List with Totals shows empty fields as a dash.</dd>
+</dl>
+</section>
+
+<section id="help"><h2>Get help</h2>
+<p>Send a request through the <a href="https://unolect.atlassian.net/servicedesk/customer/portal/1">support portal</a>, or email <a href="mailto:hopecvaa@outlook.in">hopecvaa@outlook.in</a>. Support hours are Monday to Friday, 10:00 to 18:00 India time (UTC+5:30).</p>
+<p>Tell us which gadget you’re using and the exact message it shows. Please remove anything confidential from screenshots.</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Unolect, India</span>
+  <a href="https://unolect.atlassian.net/servicedesk/customer/portal/1">Support portal</a>
+  <a href="mailto:hopecvaa@outlook.in">hopecvaa@outlook.in</a>
+</div></footer>
+</body>
+</html>
